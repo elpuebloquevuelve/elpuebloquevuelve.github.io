@@ -1,9 +1,117 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El pueblo que vuelve en agosto | Iván García Cobo</title><meta name="description" content="Bahabón, memoria y regreso en la Castilla rural. Descubre el libro de Iván García Cobo y dónde comprarlo."><link rel="canonical" href="https://elpuebloquevuelve.com/"><meta property="og:image" content="https://litex.es/assets/img/cubierta-pueblo-agosto.jpg"><style>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El pueblo que vuelve en agosto | Iván García Cobo</title><meta name="description" content="Bahabón, memoria y regreso en la Castilla rural. Descubre el libro de Iván García Cobo y dónde comprarlo."><link rel="canonical" href="https://elpuebloquevuelve.com/"><meta property="og:image" content="https://litex.es/assets/img/cubierta-pueblo-agosto.jpg"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
 :root{--paper:#f8f3e9;--ink:#302c24;--accent:#86512e;--line:#ded3c0}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 Georgia,serif}header,section,footer{padding:clamp(24px,5vw,70px) max(5vw,calc((100vw - 1080px)/2))}nav{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:18px max(5vw,calc((100vw - 1080px)/2));border-bottom:1px solid var(--line);font:14px system-ui}nav strong{margin-right:auto}a{color:var(--accent);text-underline-offset:4px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(46px,8vw,100px);line-height:1.04;letter-spacing:-.045em;margin-bottom:24px}h2{font-size:clamp(30px,4vw,44px);line-height:1.2}h3{font-size:24px;line-height:1.25}.eyebrow{font:600 12px system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:center;background:#eee4d1}.subtitle{font-size:24px;line-height:1.4}.art{min-height:320px;display:flex;align-items:center;justify-content:center}.art svg{width:100%;max-width:390px}.btn{display:inline-block;background:var(--accent);color:white;padding:12px 22px;text-decoration:none;border-radius:4px;font:600 15px system-ui;margin:6px 8px 6px 0}.btn.secondary{background:transparent;border:1px solid var(--accent);color:var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{border:1px solid var(--line);padding:26px;background:#fffaf2;border-radius:6px}.muted{color:#665d50;font-size:15px}section{border-bottom:1px solid var(--line)}iframe{width:100%;height:350px;border:0;margin-top:18px;border-radius:6px}footer{font-size:14px}a:focus-visible{outline:3px solid #86512e;outline-offset:4px}@media(max-width:700px){.hero,.grid{grid-template-columns:1fr}.art{min-height:0}.art svg{max-width:260px}nav{gap:12px}nav strong{width:100%}}
-.book-cover{display:block;width:100%;max-width:390px;height:auto;box-shadow:12px 16px 32px #302c2433;border-radius:2px}@media(max-width:700px){.book-cover{max-width:260px}}</style></head><body><nav aria-label="Navegación principal"><strong>EL PUEBLO QUE VUELVE</strong><a href="#libro">El libro</a><a href="#comprar">Dónde comprar</a><a href="#autor">El autor</a><a href="#prensa">Prensa</a><a href="https://instagram.com/elpuebloquevuelve" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+.book-cover{display:block;width:100%;max-width:390px;height:auto;box-shadow:12px 16px 32px #302c2433;border-radius:2px}@media(max-width:700px){.book-cover{max-width:260px}}.stores-map{height:clamp(280px,48vw,460px);border:1px solid #d4c8b7;border-radius:4px;z-index:0}.stores-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.stores-list li{padding:1.5rem;border:1px solid #d4c8b7}.stores-list h3{margin:0 0 .5rem}.stores-list p{margin:.4rem 0}.stores-map[hidden]{display:none}.store-filters{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin:1rem 0}.store-filters[hidden]{display:none}.store-filters label{display:flex;flex-direction:column;gap:.25rem;flex:1 1 220px}.store-filters input,.store-filters select,.store-filters button{font:inherit;color:inherit;background:transparent;border:1px solid #a99b89;border-radius:3px;padding:.55rem .75rem;max-width:100%}.store-filters button{cursor:pointer}.store-filters input:focus,.store-filters select:focus,.store-filters button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.stores-list li{background:#fffaf2;border-color:var(--line);border-radius:6px}.store-filters input,.store-filters select{background:#fffaf2}.stores-map{margin:16px 0}.store-filters button:hover{background:#eee4d1}</style></head><body><nav aria-label="Navegación principal"><strong>EL PUEBLO QUE VUELVE</strong><a href="#libro">El libro</a><a href="#comprar">Dónde comprar</a><a href="#autor">El autor</a><a href="#prensa">Prensa</a><a href="https://instagram.com/elpuebloquevuelve" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
 <header class="hero"><div><p class="eyebrow">Un libro de Iván García Cobo</p><h1>El pueblo que vuelve en agosto</h1><p class="subtitle">Bahabón, memoria y regreso en la Castilla rural</p><a class="btn" href="#comprar">Dónde comprar</a><a class="btn secondary" href="#libro">Descubrir el libro</a></div><div class="art"><img class="book-cover" src="https://litex.es/assets/img/cubierta-pueblo-agosto.jpg" srcset="https://litex.es/assets/img/cubierta-pueblo-agosto-sm.jpg 600w, https://litex.es/assets/img/cubierta-pueblo-agosto.jpg 1200w" sizes="(max-width:700px) 260px, 390px" width="1200" height="1800" alt="Portada de El pueblo que vuelve en agosto, de Iván García Cobo" fetchpriority="high"></div></header>
 <main><section id="libro"><p class="eyebrow">Contracubierta</p><h2>De qué trata el libro</h2><p>Hay pueblos que, durante la mayor parte del año, viven en silencio. Casas cerradas, calles vacías, puertas que esperan.</p><p>Pero en agosto todo cambia.</p><p>Vuelven los nombres, los pasos, las voces, los recuerdos que se repiten y las historias que solo tienen sentido aquí.</p><p>Este libro es un viaje por Bahabón: su gente, sus costumbres, sus fiestas, sus ausencias y sus regresos.</p><p>Un homenaje a todos los pueblos pequeños de Castilla que, a pesar del tiempo, siguen aquí.</p><p class="muted">14 de agosto de 2026 · Tapa blanda · Editado por <a href="https://litex.es/el-pueblo-que-vuelve-en-agosto.html">litex.es</a> · ISBN 978-84-09-89462-8 · Español</p></section>
-<section id="comprar"><p class="eyebrow">Puntos de venta</p><h2>Dónde comprar el libro</h2><div class="grid"><article class="panel"><h3>Amazon</h3><p>Disponible en Amazon.es.</p><a class="btn" href="https://www.amazon.es/El-pueblo-que-vuelve-agosto/dp/8409894629">Ver en Amazon</a></article><article class="panel"><h3>Villa Serendipia</h3><p>Sección literaria de Supertienda Lucy · Peñafiel, Valladolid<br>Calle Mercado Viejo, 4 · 47300 Peñafiel</p><p class="muted"><a href="https://www.floristerialucy.es/contacto/">Dirección y contacto del establecimiento</a></p><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Supertienda+Lucy+Calle+Mercado+Viejo+4+Pe%C3%B1afiel">Cómo llegar</a></article></div><h3 style="margin-top:30px">Mapa de librerías</h3><p class="muted">Localiza la librería y consulta el mapa para planificar tu visita. La disponibilidad de ejemplares puede variar.</p><iframe title="Mapa de Villa Serendipia en Peñafiel" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Supertienda%20Lucy%20Calle%20Mercado%20Viejo%204%20Pe%C3%B1afiel&amp;z=15&amp;output=embed"></iframe></section>
+<section id="comprar"><p class="eyebrow">Puntos de venta</p><h2>Dónde comprar el libro</h2><h3>Librerías físicas</h3><p>Busca por nombre, localidad o código postal y filtra por provincia.</p><div class="store-filters" id="filtros-librerias" hidden>
+<label for="buscar-libreria">Buscar por nombre o localidad<input type="search" id="buscar-libreria" placeholder="Nombre, municipio o código postal"></label>
+<label for="provincia-libreria">Provincia<select id="provincia-libreria"><option value="">Todas las provincias</option></select></label>
+<button type="button" id="limpiar-filtros">Limpiar filtros</button>
+</div>
+<p id="resultados-librerias" class="muted" role="status" aria-live="polite"></p>
+<div id="mapa-librerias" class="stores-map" aria-label="Mapa interactivo de librerías" hidden></div>
+<p id="mapa-aviso" class="muted" role="status"></p>
+<ul id="lista-librerias" class="stores-list"><li><h3>Villa Serendipia</h3><p>Calle Mercado Viejo, 4<br>47300 Peñafiel (Valladolid)</p><p><a class="link" href="tel:+34983880305">Teléfono: 983 880 305</a></p><p><a class="link" href="tel:+34615112692">Móvil: 615 112 692</a></p><p><a class="link" href="mailto:info@floristerialucy.es">info@floristerialucy.es</a></p><p><a class="link" href="https://www.instagram.com/supertiendalucy/" target="_blank" rel="noopener">Instagram</a></p><p><a class="link" href="https://www.floristerialucy.es/" target="_blank" rel="noopener">Web del establecimiento</a></p><p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Supertienda+Lucy+Pe%C3%B1afiel&amp;query_place_id=ChIJWXHDY1frRg0RAkJJZILnH38" target="_blank" rel="noopener">Cómo llegar</a></p></li></ul><p class="muted">Consulta con la librería la disponibilidad de ejemplares antes de desplazarte.</p><article class="panel" style="margin-top:24px"><p class="eyebrow">Compra online</p><h3>También en Amazon</h3><a class="btn" href="https://www.amazon.es/El-pueblo-que-vuelve-agosto/dp/8409894629" target="_blank" rel="noopener noreferrer">Comprar en Amazon.es</a></article><p style="margin-top:24px"><strong>¿Tienes una librería?</strong> Si te interesa incorporar el libro a tu catálogo, escribe a <a href="mailto:litex@litex.es">litex@litex.es</a>.</p></section>
 <section id="autor"><p class="eyebrow">El autor</p><h2>Iván García Cobo</h2><p>Autor de <em>El pueblo que vuelve en agosto</em>. Escribe desde su vínculo familiar con Bahabón, en la provincia de Valladolid.</p></section>
-<section id="prensa"><p class="eyebrow">Noticias y encuentros</p><h2>Presentación y prensa</h2><div class="grid"><article class="panel"><p class="muted">12 de agosto de 2026 · Bahabón</p><h3>Presentación del libro</h3><p>Presentación en el salón de plenos del Ayuntamiento de Bahabón.</p><a href="https://www.bandomovil.com/bahabon/1610196/0">Anuncio del Ayuntamiento</a></article><article class="panel"><p class="muted">esCuellar</p><h3>Presentación de <em>El pueblo que vuelve en agosto</em></h3><p>Noticia sobre la presentación del libro en Bahabón.</p><a href="https://escuellar.es/ivan-garcia-presento-en-bahabon-su-libro-el-pueblo-que-vuelve-en-agosto-inspirado-en-la-localidad/">Leer la noticia</a></article></div></section></main><footer>© 2026 Iván García Cobo · <a href="https://litex.es/">litex.es</a> · <a href="https://instagram.com/elpuebloquevuelve" target="_blank" rel="noopener noreferrer">Instagram · @elpuebloquevuelve</a></footer></body></html>
+<section id="prensa"><p class="eyebrow">Noticias y encuentros</p><h2>Presentación y prensa</h2><div class="grid"><article class="panel"><p class="muted">12 de agosto de 2026 · Bahabón</p><h3>Presentación del libro</h3><p>Presentación en el salón de plenos del Ayuntamiento de Bahabón.</p><a href="https://www.bandomovil.com/bahabon/1610196/0">Anuncio del Ayuntamiento</a></article><article class="panel"><p class="muted">esCuellar</p><h3>Presentación de <em>El pueblo que vuelve en agosto</em></h3><p>Noticia sobre la presentación del libro en Bahabón.</p><a href="https://escuellar.es/ivan-garcia-presento-en-bahabon-su-libro-el-pueblo-que-vuelve-en-agosto-inspirado-en-la-localidad/">Leer la noticia</a></article></div></section></main><footer>© 2026 Iván García Cobo · <a href="https://litex.es/">litex.es</a> · <a href="https://instagram.com/elpuebloquevuelve" target="_blank" rel="noopener noreferrer">Instagram · @elpuebloquevuelve</a></footer><script>document.addEventListener('DOMContentLoaded',function(){
+(async function () {
+  const list = document.getElementById('lista-librerias');
+  const mapEl = document.getElementById('mapa-librerias');
+  const notice = document.getElementById('mapa-aviso');
+  function contactLinks(store) {
+    const block = document.createElement('div');
+    const fields = [
+      [store.telefono, store.telefono && 'tel:+34' + store.telefono.replace(/\D/g, ''), 'Teléfono: ' + store.telefono],
+      [store.movil, store.movil && 'tel:+34' + store.movil.replace(/\D/g, ''), 'Móvil: ' + store.movil],
+      [store.email, store.email && 'mailto:' + store.email, store.email],
+      [store.instagram, store.instagram, 'Instagram'],
+      [store.web, store.web, 'Web del establecimiento']
+    ];
+    for (const [value, href, label] of fields) {
+      if (!value) continue;
+      const p = document.createElement('p');
+      const a = document.createElement('a'); a.href = href; a.textContent = label; a.className = 'link';
+      if (href.startsWith('https://')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      p.append(a); block.append(p);
+    }
+    return block;
+  }
+  try {
+    let stores;
+    for (const url of ['https://litex.es/librerias.json','https://raw.githubusercontent.com/litex-es/litex-es.github.io/main/librerias.json']) {
+      try {
+        const response = await fetch(url, {cache:'no-cache', signal:AbortSignal.timeout(5000)});
+        if (!response.ok) continue;
+        const data = await response.json();
+        if (Array.isArray(data)) { stores=data; break; }
+      } catch (error) { /* Try the next source. */ }
+    }
+    if (!stores) {
+      stores = [{"nombre":"Villa Serendipia","direccion":"Calle Mercado Viejo, 4","localidad":"Peñafiel","provincia":"Valladolid","codigoPostal":"47300","lat":41.59681,"lon":-4.1228,"maps":"https://www.google.com/maps/search/?api=1&query=Supertienda+Lucy+Pe%C3%B1afiel&query_place_id=ChIJWXHDY1frRg0RAkJJZILnH38","telefono":"983 880 305","movil":"615 112 692","email":"info@floristerialucy.es","instagram":"https://www.instagram.com/supertiendalucy/","web":"https://www.floristerialucy.es/"}];
+      notice.textContent = 'No se pudo actualizar el listado. Se muestran los últimos datos guardados.';
+    }
+    const filters = document.getElementById('filtros-librerias');
+    const search = document.getElementById('buscar-libreria');
+    const province = document.getElementById('provincia-libreria');
+    const count = document.getElementById('resultados-librerias');
+    const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    for (const name of [...new Set(stores.map(s => s.provincia).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'))) {
+      province.add(new Option(name, name));
+    }
+    let map, layer;
+    if (window.L) {
+      mapEl.hidden = false;
+      map = L.map(mapEl, {scrollWheelZoom:false}).setView([40.4,-3.7], 6);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+      layer = L.featureGroup().addTo(map);
+    } else notice.textContent += (notice.textContent ? ' ' : '') + 'El mapa no está disponible. Puedes usar los enlaces de ubicación.';
+    function render() {
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      const shown = stores.filter(s => (!province.value || s.provincia === province.value) && terms.every(t => normalize([s.nombre,s.localidad,s.provincia,s.direccion,s.codigoPostal].join(' ')).includes(t)));
+      count.textContent = shown.length === 1 ? '1 librería encontrada' : shown.length + ' librerías encontradas';
+      const items = shown.map(store => {
+      const li = document.createElement('li');
+      const h = document.createElement('h3'); h.textContent = store.nombre;
+      const p = document.createElement('p'); p.append(store.direccion, document.createElement('br'), store.codigoPostal + ' ' + store.localidad + ' (' + store.provincia + ')');
+      const links = document.createElement('p');
+      const link = document.createElement('a'); link.className = 'link'; link.href = store.maps; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Cómo llegar';
+      links.append(link); li.append(h,p,contactLinks(store),links); return li;
+    });
+    list.replaceChildren(...items);
+    if (!shown.length) {
+      const empty = document.createElement('li');
+      empty.textContent = 'No hay librerías que coincidan con estos filtros.';
+      list.append(empty);
+    }
+    if (!map) return;
+    layer.clearLayers();
+    const located = shown.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon));
+    const markers = located.map(s => {
+      const popup = document.createElement('div');
+      const name = document.createElement('strong'); name.textContent = s.nombre;
+      popup.append(name, document.createElement('br'), s.direccion, document.createElement('br'), s.localidad);
+      popup.append(contactLinks(s));
+      return L.marker([s.lat,s.lon]).addTo(layer).bindPopup(popup);
+    });
+    if (markers.length === 1) map.setView(markers[0].getLatLng(), 15);
+    else if (markers.length) map.fitBounds(layer.getBounds(), {padding:[30,30],maxZoom:15});
+    else map.setView([40.4,-3.7], 6);
+    }
+    search.addEventListener('input', render);
+    province.addEventListener('change', render);
+    document.getElementById('limpiar-filtros').addEventListener('click', () => {
+      search.value = ''; province.value = ''; render();
+    });
+    render();
+    filters.hidden = false;
+  } catch (error) {
+    notice.textContent = 'No se ha podido cargar el mapa o actualizar el listado. Consulta los puntos de venta que aparecen a continuación.';
+    mapEl.hidden = true;
+  }
+})();
+
+});</script></body></html>
