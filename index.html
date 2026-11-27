@@ -1046,7 +1046,7 @@ button.btn {
 <section class="section section--rule" id="prensa" aria-labelledby="h-prensa"><div class="wrap">
 <p class="eyebrow">Noticias y encuentros</p><h2 id="h-prensa">Presentación y prensa</h2>
 <h3>En los medios</h3><div class="press-grid">
-<article class="panel"><p class="meta"><time datetime="2026-09-04">4 de septiembre de 2026</time> · Prensa escrita</p><h3>El Día de Valladolid</h3><p>Referencia al libro en la edición impresa del periódico, página 17.</p><p><a class="link" href="https://eldiadevalladolid.promecal.es/" target="_blank" rel="noopener noreferrer">Hemeroteca del periódico</a></p></article>
+<article class="panel"><p class="meta"><time datetime="2026-09-05">5 y 6 de septiembre de 2026</time> · Prensa escrita · Pág. 17</p><h3>Los pueblos del futuro</h3><p class="meta">El Día de Valladolid · Javier M. Faya</p><p>Reportaje sobre el libro y el futuro de los pueblos, con un apartado dedicado a su presentación en Bahabón y una fotografía de la firma de ejemplares.</p><p><a class="link" href="https://eldiadevalladolid.promecal.es/" target="_blank" rel="noopener noreferrer">Web del periódico</a></p><p id="recorte-el-dia" hidden><a class="link" href="el-dia-valladolid-2026-09-05-06-pagina-17.pdf" target="_blank" rel="noopener noreferrer">Leer el reportaje (PDF)</a></p></article>
 <article class="panel"><p class="meta"><time datetime="2026-08-15">15 de agosto de 2026</time> · Prensa digital</p><h3>esCuellar</h3><p>Reportaje sobre la presentación del libro en Bahabón, con fotografías del acto.</p><p><a class="link" href="https://escuellar.es/ivan-garcia-presento-en-bahabon-su-libro-el-pueblo-que-vuelve-en-agosto-inspirado-en-la-localidad/" target="_blank" rel="noopener noreferrer">Leer la noticia</a></p></article>
 <article class="panel"><p class="meta"><time datetime="2026-08-12">12 de agosto de 2026</time> · Radio</p><h3>esRadio Castilla y León</h3><p>Entrevista a Iván García Cobo con motivo de la presentación del libro.</p><p><a class="link" href="https://www.esradiocastillayleon.es/castilla-y-leon/programas/es-la-manana-de-castilla-y-leon" target="_blank" rel="noopener noreferrer">Archivo de programas de esRadio</a></p><p><a class="link" href="https://ercyl-es-la-manana.podbean.com/" target="_blank" rel="noopener noreferrer">Archivo de pódcast</a></p><p><a class="link" href="https://www.bandomovil.com/bahabon/1618553/0" target="_blank" rel="noopener noreferrer">Anuncio de la entrevista</a></p></article>
 </div>
@@ -1166,5 +1166,6 @@ button.btn {
 
 });</script>
 
+<script>document.addEventListener('DOMContentLoaded',function(){const p=document.getElementById('recorte-el-dia');if(!p)return;const a=p.querySelector('a');fetch(a.href,{method:'HEAD',cache:'no-cache'}).then(r=>{if(r.ok&&(r.headers.get('content-type')||'').includes('application/pdf'))p.hidden=false;}).catch(()=>{});});</script>
 </body>
 </html>
