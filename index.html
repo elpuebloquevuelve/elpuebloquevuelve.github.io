@@ -814,6 +814,10 @@ button.btn {
 .press-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem;margin-top:2rem}
 .press-grid .panel,.stores-list li{padding:1.5rem;border:1px solid var(--rule);background:var(--paper)}
 .press-grid .panel .meta{margin-bottom:.8rem}
+.press-grid .panel--radio{grid-column:1/-1;display:grid;gap:1.5rem;align-items:center}
+.press-grid .panel--radio audio{display:block;width:100%;max-width:100%;margin:.65rem 0 1rem}
+.press-grid .panel--radio > div{min-width:0}
+@media (min-width:56rem){.press-grid .panel--radio{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:2rem}}
 .stores-map{margin:1rem 0}
 .store-filters input,.store-filters select{background:var(--paper);min-width:0}
 .store-filters button:hover{background:var(--paper)}
@@ -1046,6 +1050,19 @@ button.btn {
 <section class="section section--rule" id="prensa" aria-labelledby="h-prensa"><div class="wrap">
 <p class="eyebrow">Noticias y encuentros</p><h2 id="h-prensa">Presentación y prensa</h2>
 <h3>En los medios</h3><div class="press-grid">
+<article class="panel panel--radio" id="radio-penafiel">
+  <div>
+    <p class="meta"><time datetime="2026-12-18">18 de diciembre de 2026</time> · Radio</p>
+    <h3>Radio Peñafiel · Cadena SER</h3>
+    <p>Almudena Ojosnegros, de Villa Serendipia, recomienda <em>El pueblo que vuelve en agosto</em> en el especial de <em>Hoy por Hoy Peñafiel</em> dedicado al 35.º aniversario de la Biblioteca Municipal. Una conversación sobre la memoria, las raíces y la vida en los pueblos castellanos.</p>
+    <p><a class="link" href="https://cadenaser.com/castillayleon/2026/12/18/la-biblioteca-de-penafiel-celebra-35-anos-como-referente-cultural-y-punto-de-encuentro-para-toda-la-comarca-radio-penafiel/" target="_blank" rel="noopener noreferrer">Leer la noticia en Cadena SER</a></p>
+  </div>
+  <div id="audio-radio-penafiel">
+    <p class="meta">Escuchar la recomendación · 9 min 38 s</p>
+    <audio controls preload="none" aria-label="Recomendación de El pueblo que vuelve en agosto en Radio Peñafiel"><source src="assets/audio/radio-penafiel-2026-12-18.mp3" type="audio/mpeg"></audio>
+    <p><a class="link" href="assets/audio/radio-penafiel-2026-12-18.mp3" download="radio-penafiel-2026-12-18.mp3">Descargar audio (MP3)</a></p>
+  </div>
+</article>
 <article class="panel"><p class="meta"><time datetime="2026-09-05">5 y 6 de septiembre de 2026</time> · Prensa escrita · Pág. 17</p><h3>Los pueblos del futuro</h3><p class="meta">El Día de Valladolid · Javier M. Faya</p><p>Reportaje sobre el libro y el futuro de los pueblos, con un apartado dedicado a su presentación en Bahabón y una fotografía de la firma de ejemplares.</p><p><a class="link" href="https://eldiadevalladolid.promecal.es/" target="_blank" rel="noopener noreferrer">Web del periódico</a></p><p id="recorte-el-dia"><a class="link" href="el-dia-valladolid-2026-09-04-pagina-17.pdf" target="_blank" rel="noopener noreferrer">Leer el reportaje (PDF)</a></p></article>
 <article class="panel"><p class="meta"><time datetime="2026-08-15">15 de agosto de 2026</time> · Prensa digital</p><h3>esCuellar</h3><p>Reportaje sobre la presentación del libro en Bahabón, con fotografías del acto.</p><p><a class="link" href="https://escuellar.es/ivan-garcia-presento-en-bahabon-su-libro-el-pueblo-que-vuelve-en-agosto-inspirado-en-la-localidad/" target="_blank" rel="noopener noreferrer">Leer la noticia</a></p></article>
 <article class="panel"><p class="meta"><time datetime="2026-08-12">12 de agosto de 2026</time> · Radio</p><h3>esRadio Castilla y León</h3><p>Entrevista a Iván García Cobo en <em>Es la mañana de Castilla y León</em>, con motivo de la presentación del libro.</p><div id="entrevista-esradio"><p class="meta">Extracto de la entrevista · 12 min 32 s</p><audio controls preload="none" aria-label="Entrevista a Iván García Cobo en esRadio Castilla y León" style="width:100%;max-width:100%"><source src="entrevista_es_radio.mp3.mpeg" type="audio/mpeg"></audio><p><a class="link" href="entrevista_es_radio.mp3.mpeg" download="entrevista-esradio-2026-08-12.mp3">Descargar entrevista (MP3)</a></p></div><p><a class="link" href="https://www.esradiocastillayleon.es/castilla-y-leon/programas/es-la-manana-de-castilla-y-leon/audio?a=IP2FH1B33C62" target="_blank" rel="noopener noreferrer">Escuchar el programa completo en esRadio</a></p></article>
