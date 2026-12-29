@@ -818,6 +818,15 @@ button.btn {
 .press-grid .panel--radio audio{display:block;width:100%;max-width:100%;margin:.65rem 0 1rem}
 .press-grid .panel--radio > div{min-width:0}
 @media (min-width:56rem){.press-grid .panel--radio{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:2rem}}
+/* Los enlaces directos a la radio muestran primero el reproductor en móvil. */
+@media(max-width:55.99rem){
+  .press-grid .panel--radio{row-gap:.75rem}
+  .press-grid .panel--radio > div:first-child{display:contents}
+  .press-grid .panel--radio > div:first-child > .meta{order:0;margin:0}
+  .press-grid .panel--radio > div:first-child > h3{order:1;margin:0}
+  .press-grid .panel--radio > #audio-radio-penafiel{order:2;margin:.4rem 0}
+  .press-grid .panel--radio > div:first-child > p:not(.meta){order:3;margin:0}
+}
 .stores-map{margin:1rem 0}
 .store-filters input,.store-filters select{background:var(--paper);min-width:0}
 .store-filters button:hover{background:var(--paper)}
@@ -1085,6 +1094,32 @@ button.btn {
 
 <footer class="site-footer"><div class="wrap"><div class="site-footer__bottom"><span>© 2026 Iván García Cobo · <a href="https://litex.es/">litex.es</a></span><span><a href="https://instagram.com/elpuebloquevuelve" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://litex.es/aviso-legal.html">Aviso legal de la editorial</a></span></div></div></footer>
 <script>document.addEventListener('DOMContentLoaded',function(){
+// El mapa y las librerías se cargan de forma asíncrona por encima de prensa.
+// Reajustamos el enlace directo al terminar, sin interferir si el usuario ya se desplazó.
+const radioHashes = new Set(['#radio-penafiel', '#audio-radio-penafiel']);
+let followRadio = radioHashes.has(location.hash);
+function stopFollowingRadio(){ followRadio = false; }
+for (const event of ['wheel','touchstart','pointerdown','keydown']) {
+  window.addEventListener(event, stopFollowingRadio, {passive:true});
+}
+function alignRadio(){
+  if(!followRadio || !radioHashes.has(location.hash)) return;
+  const target = document.getElementById(location.hash.slice(1));
+  if(!target) return;
+  const header = document.querySelector('.site-header');
+  const top = window.scrollY + target.getBoundingClientRect().top
+    - (header ? header.getBoundingClientRect().height : 0) - 16;
+  window.scrollTo({top:Math.max(0,top),behavior:'instant'});
+}
+function scheduleRadioAlignment(){ requestAnimationFrame(() => requestAnimationFrame(alignRadio)); }
+window.addEventListener('hashchange', () => {
+  followRadio = radioHashes.has(location.hash);
+  scheduleRadioAlignment();
+});
+if(document.readyState === 'complete') scheduleRadioAlignment();
+else window.addEventListener('load', scheduleRadioAlignment, {once:true});
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleRadioAlignment);
+scheduleRadioAlignment();
 (async function () {
   const list = document.getElementById('lista-librerias');
   const mapEl = document.getElementById('mapa-librerias');
@@ -1178,6 +1213,8 @@ button.btn {
   } catch (error) {
     notice.textContent = 'No se ha podido cargar el mapa o actualizar el listado. Consulta los puntos de venta que aparecen a continuación.';
     mapEl.hidden = true;
+  } finally {
+    scheduleRadioAlignment();
   }
 })();
 
